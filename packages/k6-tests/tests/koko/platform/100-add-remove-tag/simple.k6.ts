@@ -72,7 +72,7 @@ export const add_remove_tag_100 = async (): Promise<void> => {
   const [resourceId] = queryXml("$..['oc:fileid']", getResourcePropertiesRequest.body)
   sleep(settings.sleep.after_request)
 
-  const tag = getOrCreateTag({
+  const tag = await getOrCreateTag({
     client,
     tagName: [user.userLogin.replace(/[^A-Za-z0-9]/g, ''), exec.vu.iterationInInstance + 1, randomString()].join('-')
   })
