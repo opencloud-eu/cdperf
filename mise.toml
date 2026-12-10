@@ -1,0 +1,32 @@
+[tools]
+node = "24"
+pnpm = "10"
+k6 = "2.3"
+
+[tasks.install]
+description = "Install the dependencies"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.build]
+description = "Build all packages, including the k6 test artifacts"
+run = "pnpm build"
+
+[tasks.lint]
+description = "Lint all packages and check dependency versions"
+run = "pnpm lint"
+
+[tasks.test]
+description = "Run the unit tests"
+run = "pnpm test"
+
+[tasks."docs:dev"]
+description = "Serve the documentation locally"
+run = "pnpm docs:dev"
+
+[tasks."docs:build"]
+description = "Build the documentation"
+run = "pnpm docs:build"
+
+[tasks.scenario]
+description = "Bootstrap or run a scenario, e.g. mise run scenario run release setup_60m_75_vu"
+run = "scripts/run-scenario.sh"

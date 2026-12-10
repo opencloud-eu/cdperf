@@ -7,20 +7,22 @@ import { sample } from 'lodash'
 
 import { groupPool, userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
-import { getPoolItem } from '@/utils'
+import { countIterationErrors, thresholds } from '@/test'
+import { getPoolItem, getPoolItems } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const create_remove_group_share_090 = async (): Promise<void> => {
+export const create_remove_group_share_090 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -45,7 +47,7 @@ export const create_remove_group_share_090 = async (): Promise<void> => {
 
   const createShareResponse = await client.share.createShare({
     shareType: ShareType.group,
-    shareReceiver: sample(groupPool)!.groupName,
+    shareReceiver: sample(getPoolItems({ pool: groupPool, n: settings.seed.groups.total }))!.groupName,
     shareReceiverPermission: Permission.all,
     shareResourcePath: shareFolderName,
     spaceRef: sharedFolderFileId
@@ -59,6 +61,6 @@ export const create_remove_group_share_090 = async (): Promise<void> => {
 
   await client.resource.deleteResource({ root, resourcePath: shareFolderName })
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default create_remove_group_share_090

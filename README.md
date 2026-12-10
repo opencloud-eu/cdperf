@@ -28,9 +28,11 @@ Fork -> Patch -> Push -> Pull Request
 
 ### Building
 
-- You need pnpm
-- Run `pnpm install`
-- Run `pnpm build`
+- You need pnpm, or [mise](https://mise.jdx.dev), which installs node, pnpm and k6 from `mise.toml`
+- Run `pnpm install` (`mise run install`)
+- Run `pnpm build` (`mise run build`)
+
+`mise tasks` lists the other tasks: lint, unit tests, docs and scenarios.
 
 ## License
 

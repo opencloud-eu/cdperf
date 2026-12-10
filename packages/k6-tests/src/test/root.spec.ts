@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 
 import { TestRootType } from '@/values'
 
-import { getTestRoot } from './root'
+import { createTestRoot, getTestRoot } from './root'
 
 test.each([
   {
@@ -112,4 +112,29 @@ test.each([
   })
 
   expect(rp).toMatchObject(expected)
+})
+
+test('createTestRoot uses the personal drive for directories', async () => {
+  const client = {
+    me: {
+      getMyDrives: async () => {
+        return { body: { value: [{ driveType: 'personal', id: 'personal-id' }] } }
+      }
+    },
+    resource: {
+      createResource: async () => {
+        return {}
+      }
+    }
+  } as any
+
+  const rp = await createTestRoot({
+    client,
+    platform: Platform.openCloud,
+    resourceType: TestRootType.directory,
+    userLogin: 'any-user',
+    resourceName: 'any-resource'
+  })
+
+  expect(rp).toMatchObject({ root: 'personal-id', path: 'any-resource' })
 })

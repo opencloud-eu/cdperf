@@ -1,5 +1,6 @@
 import { Options } from 'k6/options'
 
+import { thresholds } from '@/test'
 import { options as options_020 } from '@/tests/koko/platform/020-navigate-file-tree/ramping.k6'
 // import { options as options_030 } from '@/tests/koko/platform/030-search-for-filename/ramping.k6'
 import { options as options_040 } from '@/tests/koko/platform/040-create-upload-rename-delete-folder-and-file/ramping.k6'
@@ -11,7 +12,7 @@ import { options as options_100 } from '@/tests/koko/platform/100-add-remove-tag
 import { options as options_110 } from '@/tests/koko/platform/110-sync-client/ramping.k6'
 
 export { navigate_file_tree_020 } from '@/tests/koko/platform/020-navigate-file-tree/simple.k6'
-//export { search_for_filename_030 } from '@/tests/koko/platform/030-search-for-filename/simple.k6'
+// export { search_for_filename_030 } from '@/tests/koko/platform/030-search-for-filename/simple.k6'
 export {
   create_upload_rename_delete_folder_and_file_040
 } from '@/tests/koko/platform/040-create-upload-rename-delete-folder-and-file/simple.k6'
@@ -24,6 +25,7 @@ export { sync_client_110 } from '@/tests/koko/platform/110-sync-client/simple.k6
 
 export const options: Options = {
   insecureSkipTLSVerify: true,
+  thresholds,
   scenarios: {
     ...options_020.scenarios,
     // ...options_030.scenarios,

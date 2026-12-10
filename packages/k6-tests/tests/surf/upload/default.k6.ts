@@ -1,11 +1,11 @@
-import {ENV, queryJson, randomString, store} from '@opencloud-eu/k6-tdk/lib/utils'
-import {randomBytes} from 'k6/crypto'
+import { ENV, queryJson, randomString, store } from '@opencloud-eu/k6-tdk/lib/utils'
+import { randomBytes } from 'k6/crypto'
 import exec from 'k6/execution'
-import {Options} from 'k6/options'
-import {times} from 'lodash'
+import { Options } from 'k6/options'
+import { times } from 'lodash'
 
-import {clientFor} from '@/shortcuts'
-import {envValues} from '@/values'
+import { clientFor } from '@/shortcuts'
+import { envValues } from '@/values'
 
 interface Environment {
   actorData: {
@@ -31,16 +31,16 @@ export const options: Options = {
 }
 
 export async function setup(): Promise<Environment> {
-  const adminClient = clientFor({userLogin: settings.admin.login, userPassword: settings.admin.password})
+  const adminClient = clientFor({ userLogin: settings.admin.login, userPassword: settings.admin.password })
 
   const actorData = await Promise.all(times(options.vus || 1, async () => {
     const [actorLogin, actorPassword] = [randomString(), randomString()]
-    const createUserResponse = await adminClient.user.createUser({userLogin: actorLogin, userPassword: actorPassword})
+    const createUserResponse = await adminClient.user.createUser({ userLogin: actorLogin, userPassword: actorPassword })
     const [actorId] = queryJson('$.id', createUserResponse.body)
-    adminClient.user.enableUser({userId: actorLogin})
+    await adminClient.user.enableUser({ userId: actorLogin })
 
-    const actorClient = clientFor({userLogin: actorLogin, userPassword: actorPassword})
-    const getMyDrivesResponse = await actorClient.me.getMyDrives({params: {$filter: "driveType eq 'personal'"}})
+    const actorClient = clientFor({ userLogin: actorLogin, userPassword: actorPassword })
+    const getMyDrivesResponse = await actorClient.me.getMyDrives({ params: { $filter: "driveType eq 'personal'" } })
     const [actorRoot = actorLogin] = queryJson("$.value[?(@.driveType === 'personal')].id", getMyDrivesResponse?.body)
 
     return {
@@ -57,28 +57,28 @@ export async function setup(): Promise<Environment> {
 
 }
 
-export default async function actor({actorData}: Environment): Promise<void> {
-  const {actorLogin, actorPassword, actorRoot} = actorData[exec.vu.idInTest - 1]
+export default async function actor({ actorData }: Environment): Promise<void> {
+  const { actorLogin, actorPassword, actorRoot } = actorData[exec.vu.idInTest - 1]
   const actorStore = store(actorLogin)
 
   const actorClient = await actorStore.setOrGet('client', async () => {
-    return clientFor({userLogin: actorLogin, userPassword: actorPassword})
+    return clientFor({ userLogin: actorLogin, userPassword: actorPassword })
   })
   const data = randomBytes(settings.assets.size * 1000)
 
-  times(settings.assets.quantity, (i) => {
-    actorClient.resource.uploadResource({
+  await Promise.all(times(settings.assets.quantity, async (i) => {
+    await actorClient.resource.uploadResource({
       root: actorRoot,
       resourcePath: [exec.scenario.iterationInTest, actorLogin, i].join('-'),
       resourceBytes: data
     })
-  })
+  }))
 }
 
-export function teardown({actorData}: Environment): void {
-  const adminClient = clientFor({userLogin: settings.admin.login, userPassword: settings.admin.password})
+export async function teardown({ actorData }: Environment): Promise<void> {
+  const adminClient = clientFor({ userLogin: settings.admin.login, userPassword: settings.admin.password })
 
-  actorData.forEach(({actorLogin}) => {
-    adminClient.user.deleteUser({userId: actorLogin})
-  })
+  await Promise.all(actorData.map(async ({ actorLogin }) => {
+    await adminClient.user.deleteUser({ userId: actorLogin })
+  }))
 }

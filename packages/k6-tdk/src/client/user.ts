@@ -72,7 +72,7 @@ export class User extends EndpointClient {
 
     check({ skip: !response, val: response }, {
       'client -> user.enableUser - status': (r) => {
-        return r?.status === 200
+        return r?.status === expectedStatus
       }
     })
 
@@ -90,7 +90,7 @@ export class User extends EndpointClient {
         response = endpoints.graph.v1.users.GET_get_users(this.httpClient, {})
     }
 
-    check({skip: !response, val: response}, {
+    check({ skip: !response, val: response }, {
       'client -> group.getUsers - status': (r) => {
         return r?.status === 200
       }

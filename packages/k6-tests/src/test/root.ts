@@ -85,7 +85,7 @@ export const createTestRoot = async (p: {
   }
 
   if (guards.isOpenCloud && guards.isDirectory) {
-    const getMyDrivesResponse = p.client.me.getMyDrives({})
+    const getMyDrivesResponse = await p.client.me.getMyDrives({})
     const [personalDriveId] = queryJson("$.value[?(@.driveType === 'personal')].id", getMyDrivesResponse?.body)
     rv.root = personalDriveId
   }
@@ -122,5 +122,5 @@ export const deleteTestRoot = async (p: {
     return
   }
 
-  p.client.resource.deleteResource({ root: existingTestRoot.root, resourcePath: existingTestRoot.path })
+  await p.client.resource.deleteResource({ root: existingTestRoot.root, resourcePath: existingTestRoot.path })
 }

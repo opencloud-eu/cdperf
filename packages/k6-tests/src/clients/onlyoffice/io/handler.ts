@@ -1,4 +1,4 @@
-import { ErrorEvent, MessageEvent } from 'k6/experimental/websockets'
+import { ErrorEvent, MessageEvent } from 'k6/websockets'
 import { z } from 'zod'
 
 import { EngineType, KV, MessageType, SocketType } from './io'
