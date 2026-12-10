@@ -31,8 +31,8 @@
     "@opencloud-eu/eslint-config": "workspace:*",
     "@opencloud-eu/tsconfig": "workspace:*",
     "@types/node": "^24.19.4",
-    "concurrently": "^8.2.2",
-    "del-cli": "^5.1.0",
+    "concurrently": "^10.1.0",
+    "del-cli": "^8.0.1",
     "eslint": "^8.57.1",
     "tsup": "^7.2.0",
     "typescript": "^5.9.3"
