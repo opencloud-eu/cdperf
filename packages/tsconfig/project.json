@@ -14,7 +14,9 @@
 	"strict": true,
 	"noImplicitAny": false,
 	"noFallthroughCasesInSwitch": false,
-	"moduleResolution": "node",
+	"moduleResolution": "bundler",
+	// baseUrl is still required by eslint-plugin-relative-imports-when-same-folder
+	"ignoreDeprecations": "6.0",
 	"types": ["node"],
 	"allowSyntheticDefaultImports": true,
 	"esModuleInterop": true,

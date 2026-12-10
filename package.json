@@ -29,7 +29,7 @@
     "lodash": "^4.18.1",
     "syncpack": "^10.9.3",
     "turbo": "^2.11.14",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "vitepress": "1.0.0-beta.3"
   },
   "packageManager": "pnpm@10.13.1",

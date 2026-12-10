@@ -40,7 +40,7 @@
     "fast-glob": "^3.3.3",
     "tsup": "^9.0.0",
     "turbowatch": "^2.30.0",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "vitest": "^0.32.4"
   }
 }

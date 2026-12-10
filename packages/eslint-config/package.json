@@ -35,6 +35,6 @@
     "del-cli": "^8.0.1",
     "eslint": "^8.57.1",
     "eslint-config-turbo": "^2.11.14",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   }
 }
