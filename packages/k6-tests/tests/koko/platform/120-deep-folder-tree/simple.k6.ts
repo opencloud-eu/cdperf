@@ -9,7 +9,7 @@ import { Options } from 'k6/options'
 
 import { userPool } from '@/pools'
 import { clientFor, httpClientFor } from '@/shortcuts'
-import { getTestRoot } from '@/test'
+import { countIterationErrors, getTestRoot, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
@@ -29,6 +29,11 @@ const settings = {
 
 export const options: Options = {
   insecureSkipTLSVerify: true,
+  thresholds: {
+    ...thresholds,
+    // one failed size check is far below the shared checks rate
+    'checks{folder_size:true}': ['rate==1']
+  },
   scenarios: {
     deep_folder_tree_120: {
       executor: 'per-vu-iterations',
@@ -66,7 +71,7 @@ export async function setup(): Promise<Environment> {
   return { folder }
 }
 
-export const deep_folder_tree_120 = async ({ folder }: Environment): Promise<void> => {
+export const deep_folder_tree_120 = countIterationErrors(async ({ folder }: Environment): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -114,7 +119,7 @@ export const deep_folder_tree_120 = async ({ folder }: Environment): Promise<voi
   }
 
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export async function teardown({ folder }: Environment): Promise<void> {
   const admin = { userLogin: settings.admin.login, userPassword: settings.admin.password }
@@ -144,7 +149,7 @@ export async function teardown({ folder }: Environment): Promise<void> {
     return waitForSize(attempt + 1)
   }
 
-  check({ val: waitForSize(1) }, {
+  check({ val: waitForSize(1), tags: { folder_size: 'true' } }, {
     'test folder size matches the planned uploads': (size) => {
       return size === expectedSize
     }

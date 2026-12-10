@@ -5,20 +5,22 @@ import { Options } from 'k6/options'
 
 import { userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
+import { countIterationErrors, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const create_space_080 = async (): Promise<void> => {
+export const create_space_080 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -38,6 +40,6 @@ export const create_space_080 = async (): Promise<void> => {
   await client.drive.deleteDrive({ driveId })
 
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default create_space_080

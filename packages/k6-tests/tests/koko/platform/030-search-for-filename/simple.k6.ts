@@ -7,21 +7,22 @@ import { sample } from 'lodash'
 import { createCalendar, createCalendarResource } from '@/mock'
 import { userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
-import { getTestRoot } from '@/test'
+import { countIterationErrors, getTestRoot, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const search_for_filename_030 = async (): Promise<void> => {
+export const search_for_filename_030 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -54,6 +55,6 @@ export const search_for_filename_030 = async (): Promise<void> => {
 
   await client.search.searchForResources({ root, searchQuery: sample(resources)!.resourceName })
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default search_for_filename_030
