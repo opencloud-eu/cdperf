@@ -38,7 +38,7 @@
     "del-cli": "^8.0.1",
     "eslint": "^8.57.1",
     "fast-glob": "^3.3.3",
-    "tsup": "^7.2.0",
+    "tsup": "^9.0.0",
     "turbowatch": "^2.30.0",
     "typescript": "^5.9.3",
     "vitest": "^0.32.4"

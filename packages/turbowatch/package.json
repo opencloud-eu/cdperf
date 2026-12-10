@@ -34,7 +34,7 @@
     "concurrently": "^10.1.0",
     "del-cli": "^8.0.1",
     "eslint": "^8.57.1",
-    "tsup": "^7.2.0",
+    "tsup": "^9.0.0",
     "typescript": "^5.9.3"
   }
 }
