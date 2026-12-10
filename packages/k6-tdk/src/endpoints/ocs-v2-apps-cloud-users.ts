@@ -33,7 +33,7 @@ export const DELETE__delete_user: Endpoint<{ userId: string }, 'text'> = (httpCl
 
 export const POST__add_user_to_group: Endpoint<{ groupId: string, userId: string }, 'none'> = (httpClient, { groupId, userId }) => {
   return httpClient('POST', `/ocs/v2.php/cloud/users/${userId}/groups`, {
-    groupid: groupId,
+    groupid: groupId
   }, {
     headers: {
       'OCS-APIRequest': 'true'

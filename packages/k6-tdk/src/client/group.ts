@@ -1,10 +1,10 @@
-import {RefinedResponse} from 'k6/http'
+import { RefinedResponse } from 'k6/http'
 
-import {endpoints} from '@/endpoints'
-import {check} from '@/utils'
-import {Platform} from '@/values'
+import { endpoints } from '@/endpoints'
+import { check } from '@/utils'
+import { Platform } from '@/values'
 
-import {EndpointClient} from './client'
+import { EndpointClient } from './client'
 
 export class Group extends EndpointClient {
   async getGroups(): Promise<RefinedResponse<'text'> | undefined> {
@@ -18,7 +18,7 @@ export class Group extends EndpointClient {
         response = endpoints.graph.v1.groups.GET_get_groups(this.httpClient, {})
     }
 
-    check({skip: !response, val: response}, {
+    check({ skip: !response, val: response }, {
       'client -> group.getGroups - status': (r) => {
         return r?.status === 200
       }
@@ -43,8 +43,8 @@ export class Group extends EndpointClient {
         response = endpoints.graph.v1.groups.POST__create_group(this.httpClient, p)
     }
 
-    check({val: response}, {
-      'client -> group.createGroup - status': ({status}) => {
+    check({ val: response }, {
+      'client -> group.createGroup - status': ({ status }) => {
         return status === expectedStatus
       }
     })
@@ -67,8 +67,8 @@ export class Group extends EndpointClient {
         expectedStatus = 204
     }
 
-    check({val: response}, {
-      'client -> group.deleteGroup - status': ({status}) => {
+    check({ val: response }, {
+      'client -> group.deleteGroup - status': ({ status }) => {
         return status === expectedStatus
       }
     })
@@ -91,8 +91,8 @@ export class Group extends EndpointClient {
         expectedStatus = 204
     }
 
-    check({val: response}, {
-      'client -> group.addGroupMember - status': ({status}) => {
+    check({ val: response }, {
+      'client -> group.addGroupMember - status': ({ status }) => {
         return status === expectedStatus
       }
     })

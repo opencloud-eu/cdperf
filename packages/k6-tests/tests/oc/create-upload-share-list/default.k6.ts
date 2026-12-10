@@ -1,19 +1,20 @@
-import {ENV, queryJson, randomString, store, queryXml} from '@opencloud-eu/k6-tdk/lib/utils'
-import exec from 'k6/execution'
-import {Options} from 'k6/options'
+import { ENV, queryJson, queryXml, randomString, store } from '@opencloud-eu/k6-tdk/lib/utils'
 import { Permission, ShareType } from '@opencloud-eu/k6-tdk/lib/values'
-import {clientFor} from '@/shortcuts'
-import {getPoolItem} from '@/utils';
-import {PoolUser, userPool} from '@/pools';
-import {envValues} from '@/values';
-import {times} from 'lodash';
-import {randomBytes} from 'k6/crypto';
-import { Trend } from 'k6/metrics';
+import { randomBytes } from 'k6/crypto'
+import exec from 'k6/execution'
+import { Trend } from 'k6/metrics'
+import { Options } from 'k6/options'
+import { times } from 'lodash'
+
+import { PoolUser, userPool } from '@/pools'
+import { clientFor } from '@/shortcuts'
+import { getPoolItem } from '@/utils'
+import { envValues } from '@/values'
 
 const settings = {
   ...envValues(),
   asset: {
-    size: parseInt(ENV('ASSET_SIZE', '1000'), 10),
+    size: parseInt(ENV('ASSET_SIZE', '1000'), 10)
   }
 }
 
@@ -35,7 +36,7 @@ const metrics = {
   upload_resource: new Trend('upload_resource', true),
   create_resource: new Trend('create_resource', true),
   create_share: new Trend('create_share', true),
-  accept_share: new Trend('accept_share', true),
+  accept_share: new Trend('accept_share', true)
 }
 
 export async function setup(): Promise<Environment> {
@@ -44,18 +45,18 @@ export async function setup(): Promise<Environment> {
   }
 
   const userData = await Promise.all(times(options.vus || 1, async (n) => {
-    const user = getPoolItem({pool: userPool, n: n + 1})
+    const user = getPoolItem({ pool: userPool, n: n + 1 })
     const client = clientFor(user)
-    const getMyDrivesResponse = await client.me.getMyDrives({params: {$filter: "driveType eq 'personal'"}})
+    const getMyDrivesResponse = await client.me.getMyDrives({ params: { $filter: "driveType eq 'personal'" } })
     const [root = user.userLogin] = queryJson("$.value[?(@.driveType === 'personal')].id", getMyDrivesResponse?.body)
     const folder = ['oc-create-upload-share-list', randomString()].join('-')
 
-    await client.resource.createResource({root, resourcePath: folder})
+    await client.resource.createResource({ root, resourcePath: folder })
 
-    return {root, folder, user}
+    return { root, folder, user }
   }))
 
-  return {data: userData}
+  return { data: userData }
 }
 
 export default async function actor(env: Environment): Promise<void> {
@@ -64,8 +65,10 @@ export default async function actor(env: Environment): Promise<void> {
   const client = await userStore.setOrGet('client', async () => {
     return clientFor(user)
   })
-  const {root, folder} = await userStore.setOrGet('userEnv', async () => {
-    const data = env.data.find(d => d.user.userLogin === user.userLogin)
+  const { root, folder } = await userStore.setOrGet('userEnv', async () => {
+    const data = env.data.find((d) => {
+      return d.user.userLogin === user.userLogin
+    })
     return {
       root: data!.root,
       folder: data!.folder
@@ -86,7 +89,13 @@ export default async function actor(env: Environment): Promise<void> {
   })
   metrics.upload_resource.add(uploadResourceResponse.timings.waiting)
 
-  const shareReceiverID = Array.from({length: options.vus || 1}, (_, i) => i + 1).filter(i => i != exec.vu.idInTest).sort(() => 0.5 - Math.random())[0]
+  const shareReceiverID = Array.from({ length: options.vus || 1 }, (_, i) => {
+    return i + 1
+  }).filter((i) => {
+    return i !== exec.vu.idInTest
+  }).sort(() => {
+    return 0.5 - Math.random()
+  })[0]
   const shareReceiver = getPoolItem({ pool: userPool, n: shareReceiverID })
 
   if (!shareReceiver) {
@@ -113,19 +122,21 @@ export default async function actor(env: Environment): Promise<void> {
   metrics.accept_share.add(acceptShareResponse.timings.waiting)
 
   // list home
-  const getResourcePropertiesResponse = await client.resource.getResourceProperties({ root, resourcePath: "/" })
+  const getResourcePropertiesResponse = await client.resource.getResourceProperties({ root, resourcePath: '/' })
   metrics.list_home.add(getResourcePropertiesResponse.timings.waiting)
 }
 
 export async function teardown(env: Environment): Promise<void> {
   const chain: Array<() => Promise<void>> = []
 
-  env.data.forEach(d => {
+  env.data.forEach((d) => {
     chain.push(async () => {
       const client = clientFor(d.user)
       await client.resource.deleteResource({ root: d.root, resourcePath: d.folder })
     })
   })
 
-  await Promise.all(chain.map(fn => fn()))
+  await Promise.all(chain.map((fn) => {
+    return fn()
+  }))
 }

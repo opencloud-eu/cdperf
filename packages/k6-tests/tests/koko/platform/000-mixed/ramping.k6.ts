@@ -12,7 +12,7 @@ import { options as options_100 } from '@/tests/koko/platform/100-add-remove-tag
 import { options as options_110 } from '@/tests/koko/platform/110-sync-client/ramping.k6'
 
 export { navigate_file_tree_020 } from '@/tests/koko/platform/020-navigate-file-tree/simple.k6'
-//export { search_for_filename_030 } from '@/tests/koko/platform/030-search-for-filename/simple.k6'
+// export { search_for_filename_030 } from '@/tests/koko/platform/030-search-for-filename/simple.k6'
 export {
   create_upload_rename_delete_folder_and_file_040
 } from '@/tests/koko/platform/040-create-upload-rename-delete-folder-and-file/simple.k6'
