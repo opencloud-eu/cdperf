@@ -17,6 +17,7 @@ At the end, the size the platform reports for the test folder is checked against
 * `admin` deletes `deep-folder-tree-$RANDOM`.
 
 The uploaded bytes are counted in the metric `deep_folder_tree_120_uploaded_bytes`.
+A failed size check fails the run (threshold `checks{folder_size:true}`, see [failed runs](/k6-tests/docs/run#failed-runs)).
 
 The test needs the seed data (`_seeds-up-k6.js`) with at least `TEST_KOKO_PLATFORM_120_VUS` users,
 the users write to the seeded container through the share of the seeded groups.

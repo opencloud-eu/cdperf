@@ -5,21 +5,22 @@ import { Options } from 'k6/options'
 
 import { userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
-import { getTestRoot } from '@/test'
+import { countIterationErrors, getTestRoot, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const download_050 = async (): Promise<void> => {
+export const download_050 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -53,6 +54,6 @@ export const download_050 = async (): Promise<void> => {
   await client.resource.downloadResource({ root, resourcePath: [settings.seed.resource.root, resource.name].join('/') })
 
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default download_050

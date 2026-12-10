@@ -7,21 +7,22 @@ import { sample, times } from 'lodash'
 import { createCalendar } from '@/mock'
 import { userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
-import { getTestRoot } from '@/test'
+import { countIterationErrors, getTestRoot, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const sync_client_110 = async (): Promise<void> => {
+export const sync_client_110 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -61,6 +62,6 @@ export const sync_client_110 = async (): Promise<void> => {
   )
 
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default sync_client_110

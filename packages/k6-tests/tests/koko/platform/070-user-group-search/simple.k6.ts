@@ -7,20 +7,22 @@ import { random, sample } from 'lodash'
 
 import { groupPool, PoolUser, userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
+import { countIterationErrors, thresholds } from '@/test'
 import { getPoolItem, getPoolItems } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const user_group_search_070 = async (): Promise<void> =>{
+export const user_group_search_070 = countIterationErrors(async (): Promise<void> =>{
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -50,6 +52,6 @@ export const user_group_search_070 = async (): Promise<void> =>{
 
   await client.search.searchForSharees({ searchQuery, searchItemType: ItemType.folder })
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default user_group_search_070

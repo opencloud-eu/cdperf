@@ -7,21 +7,22 @@ import { sample } from 'lodash'
 import { createCalendar } from '@/mock'
 import { userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
-import { getTestRoot } from '@/test'
+import { countIterationErrors, getTestRoot, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const navigate_file_tree_020 = async (): Promise<void> => {
+export const navigate_file_tree_020 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
   const resourcePaths = await userStore.setOrGet('resourcePaths', async () => {
@@ -50,6 +51,6 @@ export const navigate_file_tree_020 = async (): Promise<void> => {
 
   await client.resource.getResourceProperties({ root, resourcePath: sample(resourcePaths)! })
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default navigate_file_tree_020

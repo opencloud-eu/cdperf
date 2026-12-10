@@ -7,14 +7,15 @@ import { sample } from 'lodash'
 import { createCalendar, createCalendarResource } from '@/mock'
 import { userPool } from '@/pools'
 import { clientFor, getOrCreateTag } from '@/shortcuts'
-import { getTestRoot } from '@/test'
+import { countIterationErrors, getTestRoot, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
@@ -22,7 +23,7 @@ const settings = {
 }
 
 
-export const add_remove_tag_100 = async (): Promise<void> => {
+export const add_remove_tag_100 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ pool: userPool, n: exec.vu.idInTest })
   const userStore = store(user.userLogin)
 
@@ -83,6 +84,6 @@ export const add_remove_tag_100 = async (): Promise<void> => {
 
   await client.tag.removeTagFromResource({ resourceId, tag })
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default add_remove_tag_100

@@ -73,6 +73,17 @@ docker run \
 --rm -i grafana/k6 run --vus 2 - < TEST_FILE.js
 ```
 
+## Failed runs
+
+The `koko/platform` tests, including the mixed test, fail the run when something goes wrong:
+
+* `iteration_errors` counts the iterations that stopped with an error, e.g. a response that could not be parsed.
+  k6 only logs such errors (`Uncaught (in promise) ...`), the threshold `count==0` turns them into a failed run.
+* `checks` must succeed in at least 99% of all cases (`rate>=0.99`).
+
+A run that crosses a threshold is marked with `✗` in the summary, and k6 exits with code `99`;
+`scripts/run-scenario.sh` passes that code on. The thresholds are defined in `src/test/errors.ts`.
+
 ## Scenarios
 
 A scenario in `scenarios/<scenario>` bundles the settings of a complete test run of the mixed ramping test

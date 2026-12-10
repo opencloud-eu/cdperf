@@ -6,20 +6,22 @@ import { Options } from 'k6/options'
 
 import { userPool } from '@/pools'
 import { authNProviderFor } from '@/shortcuts'
+import { countIterationErrors, thresholds } from '@/test'
 import { getPoolItem } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
   vus: 1,
   iterations: 1,
-  insecureSkipTLSVerify: true
+  insecureSkipTLSVerify: true,
+  thresholds
 }
 
 const settings = {
   ...envValues()
 }
 
-export const login_010 = async (): Promise<void> => {
+export const login_010 = countIterationErrors(async (): Promise<void> => {
   const user = getPoolItem({ n: exec.vu.idInTest, pool: userPool })
   // needs new authNProvider in every iteration, defined in the concept!
   const authNProvider = authNProviderFor({
@@ -29,6 +31,6 @@ export const login_010 = async (): Promise<void> => {
 
   noop(authNProvider.headers)
   sleep(settings.sleep.after_iteration)
-}
+})
 
 export default login_010
