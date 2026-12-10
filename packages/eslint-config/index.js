@@ -11,7 +11,7 @@ module.exports = {
     require.resolve('./src/airbnb-base.js'),
     ...sharedExtends
   ],
-  ignorePatterns: ['build.mjs', 'turbowatch.ts', 'vitest.config.ts'],
+  ignorePatterns: ['build.mjs', 'turbowatch.ts', 'vitest.config.mts'],
   overrides: [
     {
       files: ['*.ts'],
