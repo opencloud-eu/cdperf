@@ -7,7 +7,7 @@ import { sample } from 'lodash'
 
 import { groupPool, userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
-import { getPoolItem } from '@/utils'
+import { getPoolItem, getPoolItems } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
@@ -45,7 +45,7 @@ export const create_remove_group_share_090 = async (): Promise<void> => {
 
   const createShareResponse = await client.share.createShare({
     shareType: ShareType.group,
-    shareReceiver: sample(groupPool)!.groupName,
+    shareReceiver: sample(getPoolItems({ pool: groupPool, n: settings.seed.groups.total }))!.groupName,
     shareReceiverPermission: Permission.all,
     shareResourcePath: shareFolderName,
     spaceRef: sharedFolderFileId

@@ -7,7 +7,7 @@ import { random, sample } from 'lodash'
 
 import { groupPool, PoolUser, userPool } from '@/pools'
 import { clientFor } from '@/shortcuts'
-import { getPoolItem } from '@/utils'
+import { getPoolItem, getPoolItems } from '@/utils'
 import { envValues } from '@/values'
 
 export const options: Options = {
@@ -45,7 +45,7 @@ export const user_group_search_070 = async (): Promise<void> =>{
   if (exec.scenario.iterationInTest % 2) { // 50%
     searchQuery = pickUser().userLogin
   } else { // 50%
-    searchQuery = sample(groupPool)!.groupName
+    searchQuery = sample(getPoolItems({ pool: groupPool, n: settings.seed.groups.total }))!.groupName
   }
 
   await client.search.searchForSharees({ searchQuery, searchItemType: ItemType.folder })
