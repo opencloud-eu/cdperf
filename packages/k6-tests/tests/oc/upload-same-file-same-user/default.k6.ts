@@ -46,7 +46,7 @@ async function getShared() {
 
 async function cleanup() {
   const {root, client} = await getShared()
-  client.resource.deleteResource(
+  await client.resource.deleteResource(
     {root, resourcePath: settings.testFile},
     {
       allowStatus: [
@@ -65,7 +65,7 @@ export async function setup() {
 export default async function actor() {
   const {root, client} = await getShared()
 
-  client.resource.uploadResource(
+  await client.resource.uploadResource(
     {
       root,
       resourcePath: settings.testFile,

@@ -122,5 +122,5 @@ export const deleteTestRoot = async (p: {
     return
   }
 
-  p.client.resource.deleteResource({ root: existingTestRoot.root, resourcePath: existingTestRoot.path })
+  await p.client.resource.deleteResource({ root: existingTestRoot.root, resourcePath: existingTestRoot.path })
 }

@@ -47,7 +47,7 @@ export const open_change_save_010_setup = async (): Promise<Environment> => {
 
   const testRoot = [rootInfo.root, rootInfo.path].join('/')
 
-  adminClient.resource.uploadResource({
+  await adminClient.resource.uploadResource({
     root: testRoot,
     resourcePath: settings.docx,
     resourceBytes: docX
@@ -137,7 +137,7 @@ export const open_change_save_010_teardown = async ({ testRoot }: Environment): 
 
   await waitForUnlock()
 
-  adminClient.resource.deleteResource({ root: testRoot, resourcePath: settings.docx })
+  await adminClient.resource.deleteResource({ root: testRoot, resourcePath: settings.docx })
 }
 
 export const setup = open_change_save_010_setup

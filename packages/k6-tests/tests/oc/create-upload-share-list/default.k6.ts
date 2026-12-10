@@ -50,7 +50,7 @@ export async function setup(): Promise<Environment> {
     const [root = user.userLogin] = queryJson("$.value[?(@.driveType === 'personal')].id", getMyDrivesResponse?.body)
     const folder = ['oc-create-upload-share-list', randomString()].join('-')
 
-    client.resource.createResource({root, resourcePath: folder})
+    await client.resource.createResource({root, resourcePath: folder})
 
     return {root, folder, user}
   }))
@@ -123,7 +123,7 @@ export async function teardown(env: Environment): Promise<void> {
   env.data.forEach(d => {
     chain.push(async () => {
       const client = clientFor(d.user)
-      client.resource.deleteResource({ root: d.root, resourcePath: d.folder })
+      await client.resource.deleteResource({ root: d.root, resourcePath: d.folder })
     })
   })
 

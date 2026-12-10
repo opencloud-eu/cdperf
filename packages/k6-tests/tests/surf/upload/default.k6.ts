@@ -37,7 +37,7 @@ export async function setup(): Promise<Environment> {
     const [actorLogin, actorPassword] = [randomString(), randomString()]
     const createUserResponse = await adminClient.user.createUser({userLogin: actorLogin, userPassword: actorPassword})
     const [actorId] = queryJson('$.id', createUserResponse.body)
-    adminClient.user.enableUser({userId: actorLogin})
+    await adminClient.user.enableUser({userId: actorLogin})
 
     const actorClient = clientFor({userLogin: actorLogin, userPassword: actorPassword})
     const getMyDrivesResponse = await actorClient.me.getMyDrives({params: {$filter: "driveType eq 'personal'"}})
@@ -66,19 +66,19 @@ export default async function actor({actorData}: Environment): Promise<void> {
   })
   const data = randomBytes(settings.assets.size * 1000)
 
-  times(settings.assets.quantity, (i) => {
-    actorClient.resource.uploadResource({
+  await Promise.all(times(settings.assets.quantity, async (i) => {
+    await actorClient.resource.uploadResource({
       root: actorRoot,
       resourcePath: [exec.scenario.iterationInTest, actorLogin, i].join('-'),
       resourceBytes: data
     })
-  })
+  }))
 }
 
-export function teardown({actorData}: Environment): void {
+export async function teardown({actorData}: Environment): Promise<void> {
   const adminClient = clientFor({userLogin: settings.admin.login, userPassword: settings.admin.password})
 
-  actorData.forEach(({actorLogin}) => {
-    adminClient.user.deleteUser({userId: actorLogin})
-  })
+  await Promise.all(actorData.map(async ({actorLogin}) => {
+    await adminClient.user.deleteUser({userId: actorLogin})
+  }))
 }

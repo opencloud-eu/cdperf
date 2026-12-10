@@ -40,12 +40,12 @@ export async function setup(): Promise<Environment> {
   const getMyDrivesResponseAdmin = await adminClient.me.getMyDrives({ params: { $filter: "driveType eq 'personal'" } })
   const [adminRoot = settings.admin.login] = queryJson("$.value[?(@.driveType === 'personal')].id", getMyDrivesResponseAdmin?.body)
 
-  adminClient.resource.createResource({ root: adminRoot, resourcePath: settings.testFolder })
+  await adminClient.resource.createResource({ root: adminRoot, resourcePath: settings.testFolder })
 
   const actorData = await Promise.all(times(options.vus || 1, async () => {
     const [actorLogin, actorPassword] = [randomString(), randomString()]
-    adminClient.user.createUser({ userLogin: actorLogin, userPassword: actorPassword })
-    adminClient.user.enableUser({ userId: actorLogin })
+    await adminClient.user.createUser({ userLogin: actorLogin, userPassword: actorPassword })
+    await adminClient.user.enableUser({ userId: actorLogin })
 
     const createShareResponse = await adminClient.share.createShare({
       shareResourcePath: settings.testFolder,
@@ -58,7 +58,7 @@ export async function setup(): Promise<Environment> {
     const actorClient = clientFor({ userLogin: actorLogin, userPassword: actorPassword })
     const getMyDrivesResponseActor = await actorClient.me.getMyDrives({ params: { $filter: "driveType eq 'personal'" } })
     const [actorRoot = actorLogin] = queryJson("$.value[?(@.driveType === 'personal')].id", getMyDrivesResponseActor?.body)
-    actorClient.share.acceptShare({ shareId: createdShareId })
+    await actorClient.share.acceptShare({ shareId: createdShareId })
 
     return {
       actorLogin,
@@ -85,30 +85,30 @@ export default async function actor({ actorData }: Environment): Promise<void> {
   })
 
   const folderCreationName = [exec.scenario.iterationInTest, 'initial', actorLogin].join('-')
-  actorClient.resource.createResource({ root: actorRoot, resourcePath: folderCreationName })
+  await actorClient.resource.createResource({ root: actorRoot, resourcePath: folderCreationName })
 
   const data = randomBytes(settings.assets.size * 1000)
-  times(settings.assets.quantity, (i) => {
-    actorClient.resource.uploadResource({
+  await Promise.all(times(settings.assets.quantity, async (i) => {
+    await actorClient.resource.uploadResource({
       root: actorRoot,
       resourcePath: [folderCreationName, i].join('/'),
       resourceBytes: data
     })
-  })
+  }))
 
   const folderMovedName = [exec.scenario.iterationInTest, 'final', actorLogin].join('-')
-  actorClient.resource.moveResource({
+  await actorClient.resource.moveResource({
     root: actorRoot,
     fromResourcePath: folderCreationName,
     toResourcePath: folderMovedName
   })
 }
 
-export function teardown({ adminData, actorData }: Environment): void {
+export async function teardown({ adminData, actorData }: Environment): Promise<void> {
   const adminClient = clientFor({ userLogin: settings.admin.login, userPassword: settings.admin.password })
 
-  adminClient.resource.deleteResource({ root: adminData.adminRoot, resourcePath: settings.testFolder })
-  actorData.forEach(({ actorLogin }) => {
-    adminClient.user.deleteUser({ userId: actorLogin })
-  })
+  await adminClient.resource.deleteResource({ root: adminData.adminRoot, resourcePath: settings.testFolder })
+  await Promise.all(actorData.map(async ({ actorLogin }) => {
+    await adminClient.user.deleteUser({ userId: actorLogin })
+  }))
 }
