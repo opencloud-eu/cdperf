@@ -102,6 +102,8 @@ scripts/run-scenario.sh run release setup_60m_75_vu
 scripts/run-scenario.sh bootstrap-down release
 ```
 
+With mise, `mise run scenario <arguments>` does the same, e.g. `mise run scenario run release setup_60m_75_vu`.
+
 `run` runs exactly the setup that is given, and exits with a usage message that lists the available setups
 if it is missing or unknown. The summary and the log of the run go to `scenarios/<scenario>/result/<setup>.json`
 and `scenarios/<scenario>/result/<setup>.log`.
