@@ -79,7 +79,7 @@
     "@types/jsonpath": "^0.2.4",
     "@types/k6": "^0.45.3",
     "@types/lodash": "^4.17.28",
-    "@types/node": "^20.19.43",
+    "@types/node": "^24.19.4",
     "concurrently": "^8.2.2",
     "del-cli": "^5.1.0",
     "eslint": "^8.57.1",
