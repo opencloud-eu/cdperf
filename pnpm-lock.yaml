@@ -103,8 +103,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       xmlbuilder2:
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0
     devDependencies:
       '@opencloud-eu/eslint-config':
         specifier: workspace:*
@@ -168,8 +168,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       zod:
-        specifier: ^3.25.76
-        version: 3.25.76
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@opencloud-eu/eslint-config':
         specifier: workspace:*
@@ -690,21 +690,21 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@oozcitak/dom@1.15.10':
-    resolution: {integrity: sha512-0JT29/LaxVgRcGKvHmSrUTEvZ8BXvZhGl2LASRUgHqDTC1M5g1pLmVv56IYNyt3bG2CUjDkc67wnyZC14pbQrQ==}
-    engines: {node: '>=8.0'}
+  '@oozcitak/dom@4.0.0':
+    resolution: {integrity: sha512-WRSdWhf8/9Do92M0BM4YJscvLcUGQnMGEJzGGLh33QmMCFDrT92R4hQzfu07fswvD3QD9a+cXOxyVEcpOERRfA==}
+    engines: {node: '>=22.0'}
 
-  '@oozcitak/infra@1.0.8':
-    resolution: {integrity: sha512-JRAUc9VR6IGHOL7OGF+yrvs0LO8SlqGnPAMqyzOuFZPSZSXI7Xf2O9+awQPSMXgIWGtgUf/dA6Hs6X6ySEaWTg==}
-    engines: {node: '>=6.0'}
+  '@oozcitak/infra@4.0.0':
+    resolution: {integrity: sha512-xf/RoZybE6vEsgrydGDl4aQAPJs3H1KwaSjxQgmE8RlG98MITutgshmRZjBj8SQSKiVjcP08+ME38Da69xCh0Q==}
+    engines: {node: '>=22.0'}
 
-  '@oozcitak/url@1.0.4':
-    resolution: {integrity: sha512-kDcD8y+y3FCSOvnBI6HJgl00viO/nGbQoCINmQ0h98OhnGITrWR3bOGfwYCthgcrV8AnTJz8MzslTQbC3SOAmw==}
-    engines: {node: '>=8.0'}
+  '@oozcitak/url@5.0.0':
+    resolution: {integrity: sha512-UikMp1+299NXI8i5a2UdvvExxdBhxqlj3gIN85/2Mc07CvjKVLso3ccXUftS8ZqcEdAZswi7RAVti09WW7spZA==}
+    engines: {node: '>=22.0'}
 
-  '@oozcitak/util@8.3.8':
-    resolution: {integrity: sha512-T8TbSnGsxo6TDBJx/Sgv/BlVJL3tshxZP7Aq5R1mSnM5OcHY2dQaxLMu2+E8u3gN0MLOzdjurqN4ZRVuzQycOQ==}
-    engines: {node: '>=8.0'}
+  '@oozcitak/util@12.0.0':
+    resolution: {integrity: sha512-DuAesQc8X0LtEiKF6/rOozub1GZtV8Ml5rQ37TjwpnZHSYKMkIGonZZgCBMGWAxyxbGvtoaTMGmWhqUnqe1tsQ==}
+    engines: {node: '>=22.0'}
 
   '@roarr/cli@5.12.4':
     resolution: {integrity: sha512-XvH6UvwMjP0inpu+R7mRDb+JCGas5xamZ+vJP7A4OlwJtm4phLKG7BY7CQf/IuVjOWjujsh3/qLesFkS6SZslA==}
@@ -2134,10 +2134,6 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@3.14.1:
-    resolution: {integrity: sha512-okMH7OXXJ7YrN9Ok3/SXrnu4iX9yOk+25nqX4imS2npuvTYDmo/QEZoqwZkYaIDk3jVvBOTOIEgEhaLOynBS9g==}
-    hasBin: true
-
   js-yaml@3.15.3:
     resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
@@ -3387,9 +3383,9 @@ packages:
       utf-8-validate:
         optional: true
 
-  xmlbuilder2@3.1.1:
-    resolution: {integrity: sha512-WCSfbfZnQDdLQLiMdGUQpMxxckeQ4oZNMNhLVkcekTu7xhD4tuUDyAPoY8CwXvBYE6LwBHd6QW2WZXlOWr1vCw==}
-    engines: {node: '>=12.0'}
+  xmlbuilder2@5.0.0:
+    resolution: {integrity: sha512-kMxoRddrHHBQfKm1Tk7Ig7xikNcSChCqZoJE/su0dPyxK/e0pL7vOfHbGBKKDHONaYnLnityU2ChKvOxB1RrUQ==}
+    engines: {node: '>=22.0'}
 
   xmlhttprequest-ssl@2.1.2:
     resolution: {integrity: sha512-TEU+nJVUUnA4CYJFLvK5X9AOeH4KvDvhIfm0vV1GaQRtchnG0hgK5p8hw/xjv8cunWYCsiPCSDzObPyhEwq3KQ==}
@@ -3431,8 +3427,8 @@ packages:
     resolution: {integrity: sha512-4LCcse/U2MHZ63HAJVE+v71o7yOdIe4cZ70Wpf8D/IyjDKYQLV5GD46B+hSTjJsvV5PztjvHoU580EftxjDZFQ==}
     engines: {node: '>=12.20'}
 
-  zod@3.25.76:
-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
   zx@7.2.4:
     resolution: {integrity: sha512-gDBp2doPvjzQiR5+d1AEuqTC/4TJq84WFHk3XiAZtO1XRUB0XRG0OYie8CdLPT8kJp085TpQ8NzPge7A+3aFgg==}
@@ -3942,22 +3938,22 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@oozcitak/dom@1.15.10':
+  '@oozcitak/dom@4.0.0':
     dependencies:
-      '@oozcitak/infra': 1.0.8
-      '@oozcitak/url': 1.0.4
-      '@oozcitak/util': 8.3.8
+      '@oozcitak/infra': 4.0.0
+      '@oozcitak/url': 5.0.0
+      '@oozcitak/util': 12.0.0
 
-  '@oozcitak/infra@1.0.8':
+  '@oozcitak/infra@4.0.0':
     dependencies:
-      '@oozcitak/util': 8.3.8
+      '@oozcitak/util': 12.0.0
 
-  '@oozcitak/url@1.0.4':
+  '@oozcitak/url@5.0.0':
     dependencies:
-      '@oozcitak/infra': 1.0.8
-      '@oozcitak/util': 8.3.8
+      '@oozcitak/infra': 4.0.0
+      '@oozcitak/util': 12.0.0
 
-  '@oozcitak/util@8.3.8': {}
+  '@oozcitak/util@12.0.0': {}
 
   '@roarr/cli@5.12.4':
     dependencies:
@@ -5574,11 +5570,6 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@3.14.1:
-    dependencies:
-      argparse: 1.0.10
-      esprima: 4.0.1
-
   js-yaml@3.15.3:
     dependencies:
       argparse: 1.0.10
@@ -6898,12 +6889,13 @@ snapshots:
 
   ws@8.21.3: {}
 
-  xmlbuilder2@3.1.1:
+  xmlbuilder2@5.0.0:
     dependencies:
-      '@oozcitak/dom': 1.15.10
-      '@oozcitak/infra': 1.0.8
-      '@oozcitak/util': 8.3.8
-      js-yaml: 3.14.1
+      '@oozcitak/dom': 4.0.0
+      '@oozcitak/infra': 4.0.0
+      '@oozcitak/url': 5.0.0
+      '@oozcitak/util': 12.0.0
+      js-yaml: 4.3.3
 
   xmlhttprequest-ssl@2.1.2: {}
 
@@ -6940,7 +6932,7 @@ snapshots:
 
   yocto-queue@1.2.2: {}
 
-  zod@3.25.76: {}
+  zod@4.6.7: {}
 
   zx@7.2.4:
     dependencies:
