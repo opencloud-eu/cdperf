@@ -5,18 +5,18 @@
   "license": "AGPL-3.0",
   "author": "OpenCloud GmbH <devops@opencloud.eu>",
   "scripts": {
-    "build": "turbo run build --no-daemon",
+    "build": "turbo run build",
     "changeset": "changeset",
     "changeset:publish": "changeset publish",
     "changeset:version": "changeset version",
-    "clean": "turbo run clean --no-daemon --parallel",
-    "dev": "ROARR_LOG=true turbo run dev --parallel --concurrency 64 --no-daemon | roarr",
+    "clean": "turbo run clean --parallel",
+    "dev": "ROARR_LOG=true turbo run dev --parallel --concurrency 64 | roarr",
     "docs:build": "vitepress build",
     "docs:dev": "vitepress dev",
     "docs:preview": "vitepress preview",
-    "lint": "eslint package.json && syncpack list-mismatches && turbo run lint --no-daemon",
-    "lint:fix": "eslint package.json --fix && syncpack fix-mismatches && turbo run lint:fix --no-daemon",
-    "test": "turbo run test --no-daemon"
+    "lint": "eslint package.json && syncpack list-mismatches && turbo run lint",
+    "lint:fix": "eslint package.json --fix && syncpack fix-mismatches && turbo run lint:fix",
+    "test": "turbo run test"
   },
   "devDependencies": {
     "@algolia/client-search": "^4.27.0",
@@ -28,7 +28,7 @@
     "fast-glob": "^3.3.3",
     "lodash": "^4.18.1",
     "syncpack": "^10.9.3",
-    "turbo": "^1.13.4",
+    "turbo": "^2.11.14",
     "typescript": "^5.9.3",
     "vitepress": "1.0.0-beta.3"
   },
