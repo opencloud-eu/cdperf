@@ -72,3 +72,25 @@ docker run \
 -e AUTH_N_PROVIDER_TYPE=basicAuth \
 --rm -i grafana/k6 run --vus 2 - < TEST_FILE.js
 ```
+
+## Scenarios
+
+A scenario in `scenarios/<scenario>` bundles the settings of a complete test run of the mixed ramping test
+(`koko-platform-000-mixed-ramping-k6.js`): the connection settings in `.env` (copy `.env.template` and adjust it),
+the shared settings in `setup/setup`, and one `setup/setup_*` file per load level.
+Build the artifacts first (`pnpm build`), then use `scripts/run-scenario.sh`:
+
+```shell
+# provision the users, groups and data of the scenario
+scripts/run-scenario.sh bootstrap-up release
+
+# run one load level, here scenarios/release/setup/setup_60m_75_vu
+scripts/run-scenario.sh run release setup_60m_75_vu
+
+# remove what bootstrap-up created
+scripts/run-scenario.sh bootstrap-down release
+```
+
+`run` runs exactly the setup that is given, and exits with a usage message that lists the available setups
+if it is missing or unknown. The summary and the log of the run go to `scenarios/<scenario>/result/<setup>.json`
+and `scenarios/<scenario>/result/<setup>.log`.
