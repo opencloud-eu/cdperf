@@ -14,8 +14,8 @@
     "docs:build": "vitepress build",
     "docs:dev": "vitepress dev",
     "docs:preview": "vitepress preview",
-    "lint": "eslint package.json && syncpack list-mismatches && turbo run lint",
-    "lint:fix": "eslint package.json --fix && syncpack fix-mismatches && turbo run lint:fix",
+    "lint": "eslint package.json && syncpack lint --dependency-types dev,overrides,peer,pnpmOverrides,prod,resolutions && turbo run lint",
+    "lint:fix": "eslint package.json --fix && syncpack fix --dependency-types dev,overrides,peer,pnpmOverrides,prod,resolutions && turbo run lint:fix",
     "test": "turbo run test"
   },
   "devDependencies": {
@@ -27,7 +27,7 @@
     "eslint": "^8.57.1",
     "fast-glob": "^3.3.3",
     "lodash": "^4.18.1",
-    "syncpack": "^10.9.3",
+    "syncpack": "^15.5.0",
     "turbo": "^2.11.14",
     "typescript": "^6.0.3",
     "vitepress": "1.0.0-beta.3"
