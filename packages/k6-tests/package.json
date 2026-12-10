@@ -31,7 +31,7 @@
     "@opencloud-eu/eslint-config": "workspace:*",
     "@opencloud-eu/tsconfig": "workspace:*",
     "@opencloud-eu/turbowatch": "workspace:*",
-    "@types/k6": "^0.45.3",
+    "@types/k6": "^2.4.1",
     "@types/lodash": "^4.17.28",
     "@types/node": "^24.19.4",
     "concurrently": "^8.2.2",

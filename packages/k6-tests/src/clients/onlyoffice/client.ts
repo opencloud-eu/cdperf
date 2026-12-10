@@ -1,5 +1,5 @@
 import { sleep } from 'k6'
-import { ErrorEvent } from 'k6/experimental/websockets'
+import { ErrorEvent } from 'k6/websockets'
 
 import { FileInfo, UserAuth } from './info'
 import { EngineType, MessageType, Session, SocketType } from './io'

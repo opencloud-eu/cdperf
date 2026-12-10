@@ -1,4 +1,4 @@
-import { ErrorEvent, EventName, WebSocket } from 'k6/experimental/websockets'
+import { ErrorEvent, EventName, WebSocket } from 'k6/websockets'
 
 import { Handler } from './handler'
 import { EngineType, Instruction, KV, Lifetime, MessageType, SocketType } from './io'
