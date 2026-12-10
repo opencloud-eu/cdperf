@@ -4,6 +4,20 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SCENARIO_ROOT_DIR="${ROOT_DIR}/scenarios/${2}"
 SETUP_DIR="${SCENARIO_ROOT_DIR}/setup"
 
+usage () {
+  echo "Usage: $0 bootstrap-up|bootstrap-down <scenario>"
+  echo "       $0 run <scenario> <setup>"
+  if [ -d "$SETUP_DIR" ]; then
+    echo "Available setups for $2:"
+    find "$SETUP_DIR" -name 'setup_*' -exec basename {} \; | sort -V | sed 's/^/  /'
+  fi
+  exit 1
+}
+
+if [ $# -lt 2 ]; then
+  usage "$@"
+fi
+
 load_env () {
   local env_file="$1"
   if [ -f "$env_file" ]; then
@@ -34,24 +48,27 @@ case "$1" in
     k6 run "${ROOT_DIR}/packages/k6-tests/artifacts/_seeds-down-k6.js"
     ;;
   "run")
+    SETUP_FILE="${SETUP_DIR}/${3}"
+    if [[ "$3" != setup_* || ! -f "$SETUP_FILE" ]]; then
+      echo "Missing or unknown setup: '$3'"
+      usage "$@"
+    fi
+
     RESULT_DIR="${SCENARIO_ROOT_DIR}/result"
     mkdir -p "$RESULT_DIR"
 
-   for setup in $(find "$SETUP_DIR"/setup_* | sort -V); do
-      echo "########################################"
-      echo "# RUN: $2 - $(basename "$setup")"
-      echo "########################################"
+    echo "########################################"
+    echo "# RUN: $2 - $3"
+    echo "########################################"
 
-      # shellcheck disable=SC1090
-      source "$setup"
+    # shellcheck disable=SC1090
+    source "$SETUP_FILE"
 
-      k6 run "${ROOT_DIR}/packages/k6-tests/artifacts/koko-platform-000-mixed-ramping-k6.js" \
-                            --summary-export "${RESULT_DIR}/$(basename "$setup").json" \
-                            --log-output file="${RESULT_DIR}/$(basename "$setup").log"
-    done
+    k6 run "${ROOT_DIR}/packages/k6-tests/artifacts/koko-platform-000-mixed-ramping-k6.js" \
+                          --summary-export "${RESULT_DIR}/${3}.json" \
+                          --log-output file="${RESULT_DIR}/${3}.log"
     ;;
   *)
-    echo "Invalid command. Use 'setup' or 'run'."
-    exit 1
+    usage "$@"
     ;;
 esac
