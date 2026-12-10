@@ -1,11 +1,12 @@
 import {defineConfig} from 'vitepress';
-import * as glob from 'fast-glob';
+import glob from 'fast-glob';
 import * as path from 'path';
 import {createRequire} from 'module'
-import {lowerCase} from 'lodash';
+import lodash from 'lodash';
 
 // @ts-ignore
 const require = createRequire(import.meta.url)
+const {lowerCase} = lodash
 const pkg = require('../package.json')
 
 const sidebarK6Tests = () => {
