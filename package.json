@@ -24,6 +24,7 @@
     "@opencloud-eu/eslint-config": "workspace:*",
     "@roarr/cli": "^5.12.3",
     "@types/lodash": "^4.14.195",
+    "eslint": "^8.57.1",
     "fast-glob": "^3.2.12",
     "lodash": "^4.17.21",
     "syncpack": "^10.6.1",

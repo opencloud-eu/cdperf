@@ -11,6 +11,10 @@ run = "pnpm install --frozen-lockfile"
 description = "Build all packages, including the k6 test artifacts"
 run = "pnpm build"
 
+[tasks.lint]
+description = "Lint all packages and check dependency versions"
+run = "pnpm lint"
+
 [tasks.test]
 description = "Run the unit tests"
 run = "pnpm test"

@@ -32,7 +32,7 @@ Fork -> Patch -> Push -> Pull Request
 - Run `pnpm install` (`mise run install`)
 - Run `pnpm build` (`mise run build`)
 
-`mise tasks` lists the other tasks: unit tests, docs and scenarios.
+`mise tasks` lists the other tasks: lint, unit tests, docs and scenarios.
 
 ## License
 
